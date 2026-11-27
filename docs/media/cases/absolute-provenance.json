@@ -1,0 +1,254 @@
+{
+  "dataset": "https://huggingface.co/datasets/videophysics/videophy2_test/tree/90b81ffa54f565d9e40e83b7a2c247ba1dccfa2b",
+  "media_dataset": "https://huggingface.co/datasets/videophysics/videophy2_test_videos/tree/1b920c23525d460ec47c42a135cd2eeb805a64be",
+  "license": "MIT",
+  "label_file": "https://huggingface.co/datasets/videophysics/videophy2_test/resolve/90b81ffa54f565d9e40e83b7a2c247ba1dccfa2b/videophy2_test.csv",
+  "label_file_sha256": "85a6690b9508b7e69c592f3cbcbc4113efd3a573eb5ec69d6ae030a8ffb8a4e7",
+  "row_index": "Zero-based data row in the released CSV, excluding its header.",
+  "human_head_mapping": {
+    "Pur": "sa",
+    "Phy": "pc"
+  },
+  "scorer_head_mapping": {
+    "VideoPhy2-AutoEval": {
+      "Pur": "SA",
+      "Phy": "PC"
+    },
+    "VideoScore2": {
+      "Cin": "VQ",
+      "Pur": "TA",
+      "Phy": "PC"
+    },
+    "VideoScore-v1.1": {
+      "Cin": "VQ",
+      "Pur": "TA",
+      "Mot": "TC",
+      "Phy": "PC"
+    },
+    "UnifiedReward 2.0 APS": {
+      "Cin": "Style",
+      "Pur": "Alignment",
+      "Phy": "Physics"
+    }
+  },
+  "selection": "GenVidCritic-4B scores round to the original 1–5 human grades on both labeled dimensions.",
+  "media_edits": "H.264 playback copies scaled to 480 pixels wide, without audio. Posters are frames at the listed time.",
+  "cases": [
+    {
+      "slug": "dominoes",
+      "title": "Domino chain reaction",
+      "source_row": 316,
+      "prompt": "A single domino tips over, causing a chain reaction of dominoes falling down a long slanted line.",
+      "generator": "VideoCrafter",
+      "source_url": "https://videophysics2testvideos.s3.us-east-2.amazonaws.com/videocrafter_videophy2_hard/A_single_domino_tips_over__causing_a_chain_reaction_of_dominoes_falling_down_a_long_slanted_line_.mp4",
+      "source_sha256": "ebf88970e47f2023beefc2cac6331aea07ae11834cf26ec0ac65f81b37a689e4",
+      "human_grades": {
+        "Pur": 2,
+        "Phy": 1
+      },
+      "scores": {
+        "GenVidCritic-4B": {
+          "Cin": 1.8099991083145142,
+          "Pur": 1.9088597297668457,
+          "Mot": 1.5689079761505127,
+          "Phy": 1.1759896278381348
+        },
+        "Qwen3.5-4B (Base)": {
+          "Cin": 4.0,
+          "Pur": 5.0,
+          "Mot": 4.0,
+          "Phy": 3.0
+        },
+        "VideoPhy2-AutoEval": {
+          "Pur": 3.0,
+          "Phy": 3.0
+        },
+        "VideoScore2": {
+          "Cin": 3.0,
+          "Pur": 3.0,
+          "Phy": 3.0
+        },
+        "VideoScore-v1.1": {
+          "Cin": 3,
+          "Pur": 3,
+          "Mot": 3,
+          "Phy": 2
+        },
+        "UnifiedReward 2.0 APS": {
+          "Cin": 3.058500051498413,
+          "Pur": 2.700200080871582,
+          "Phy": 2.819700002670288
+        }
+      },
+      "poster_time_seconds": 1.34,
+      "preview_times_seconds": [
+        0.77,
+        2.27
+      ],
+      "video": "dominoes.mp4",
+      "poster": "dominoes.jpg"
+    },
+    {
+      "slug": "pole-vault",
+      "title": "Pole vault",
+      "source_row": 539,
+      "prompt": "The pole vaulter's pole impacts the box, the pole flexing dramatically as they rotate over the bar.",
+      "generator": "Hunyuan",
+      "source_url": "https://videophysics2testvideos.s3.us-east-2.amazonaws.com/hunyuan_xdit/The_pole_vaulter's_pole_impacts_the_box,_the_pole_flexing_dramatically_as_they_rotate_over_the_bar.mp4",
+      "source_sha256": "ae0abca6bb4b259525fc22fb0256e8b10978242fdd266da4b1cd8292444baed6",
+      "human_grades": {
+        "Pur": 2,
+        "Phy": 2
+      },
+      "scores": {
+        "GenVidCritic-4B": {
+          "Cin": 1.819279432296753,
+          "Pur": 2.117192268371582,
+          "Mot": 2.037637710571289,
+          "Phy": 1.5734894275665283
+        },
+        "Qwen3.5-4B (Base)": {
+          "Cin": 3.0,
+          "Pur": 4.0,
+          "Mot": 3.0,
+          "Phy": 2.0
+        },
+        "VideoPhy2-AutoEval": {
+          "Pur": 2.0,
+          "Phy": 2.0
+        },
+        "VideoScore2": {
+          "Cin": 3.0,
+          "Pur": 3.0,
+          "Phy": 3.0
+        },
+        "VideoScore-v1.1": {
+          "Cin": 2,
+          "Pur": 3,
+          "Mot": 2,
+          "Phy": 2
+        },
+        "UnifiedReward 2.0 APS": {
+          "Cin": 2.8122,
+          "Pur": 2.6019,
+          "Phy": 2.7119
+        }
+      },
+      "poster_time_seconds": 1.71,
+      "preview_times_seconds": [
+        0.98,
+        2.89
+      ],
+      "video": "pole-vault.mp4",
+      "poster": "pole-vault.jpg"
+    },
+    {
+      "slug": "bulldozer",
+      "title": "Bulldozer pulling a load",
+      "source_row": 1238,
+      "prompt": "A bulldozer pulls a heavy load attached with a chain, moving it across the ground.",
+      "generator": "Cosmos",
+      "source_url": "https://videophysics2testvideos.s3.us-east-2.amazonaws.com/cosmos_videophy2_test_challenging/A_bulldozer_pulls_a_heavy_load_attached_with_a_chain,_moving_it_across_the_ground.mp4",
+      "source_sha256": "a34f9ccf7ee201a6aece3c3677ab911217660d9037ef9323ceed676694b0427f",
+      "human_grades": {
+        "Pur": 3,
+        "Phy": 2
+      },
+      "scores": {
+        "GenVidCritic-4B": {
+          "Cin": 2.337104558944702,
+          "Pur": 2.95207142829895,
+          "Mot": 2.502225875854492,
+          "Phy": 1.9484193325042725
+        },
+        "Qwen3.5-4B (Base)": {
+          "Cin": 4.0,
+          "Pur": 5.0,
+          "Mot": 4.0,
+          "Phy": 5.0
+        },
+        "VideoPhy2-AutoEval": {
+          "Pur": 3.0,
+          "Phy": 4.0
+        },
+        "VideoScore2": {
+          "Cin": 4.9971,
+          "Pur": 4.1646,
+          "Phy": 4.0
+        },
+        "VideoScore-v1.1": {
+          "Cin": 4,
+          "Pur": 3,
+          "Mot": 4,
+          "Phy": 4
+        },
+        "UnifiedReward 2.0 APS": {
+          "Cin": 3.2012,
+          "Pur": 2.8019,
+          "Phy": 3.2919
+        }
+      },
+      "poster_time_seconds": 2.12,
+      "preview_times_seconds": [
+        1.21,
+        3.58
+      ],
+      "video": "bulldozer.mp4",
+      "poster": "bulldozer.jpg"
+    },
+    {
+      "slug": "grape",
+      "title": "Squeezing a grape",
+      "source_row": 3334,
+      "prompt": "A person squeezes a grape, juice seeping out and staining their fingers.",
+      "generator": "Wan",
+      "source_url": "https://videophysics2testvideos.s3.us-east-2.amazonaws.com/wan_videophy2_test_hard_upsampled/A_person_squeezes_a_grape,_juice_seeping_out_and_staining_their_fingers.mp4",
+      "source_sha256": "0159ed76464de2646fe42861ac6c4e46a6d68d98b215e2099fb29ac068e305d1",
+      "human_grades": {
+        "Pur": 4,
+        "Phy": 2
+      },
+      "scores": {
+        "GenVidCritic-4B": {
+          "Cin": 2.867915391921997,
+          "Pur": 3.7322301864624023,
+          "Mot": 2.7332472801208496,
+          "Phy": 2.2069571018218994
+        },
+        "Qwen3.5-4B (Base)": {
+          "Cin": 4.0,
+          "Pur": 5.0,
+          "Mot": 4.0,
+          "Phy": 4.0
+        },
+        "VideoPhy2-AutoEval": {
+          "Pur": 4.0,
+          "Phy": 4.0
+        },
+        "VideoScore2": {
+          "Cin": 4.0,
+          "Pur": 3.0,
+          "Phy": 4.0
+        },
+        "VideoScore-v1.1": {
+          "Cin": 3,
+          "Pur": 3,
+          "Mot": 3,
+          "Phy": 2
+        },
+        "UnifiedReward 2.0 APS": {
+          "Cin": 2.5611,
+          "Pur": 2.8219,
+          "Phy": 3.1005
+        }
+      },
+      "poster_time_seconds": 1.6,
+      "preview_times_seconds": [
+        0.91,
+        2.71
+      ],
+      "video": "grape.mp4",
+      "poster": "grape.jpg"
+    }
+  ]
+}

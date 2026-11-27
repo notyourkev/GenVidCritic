@@ -1,0 +1,286 @@
+{
+  "dataset": "https://huggingface.co/datasets/KlingTeam/VideoGen-RewardBench/tree/89761f427d55c9b84ec1d0899e250ae85678ceae",
+  "license": "Apache-2.0",
+  "label_file": "https://huggingface.co/datasets/KlingTeam/VideoGen-RewardBench/resolve/89761f427d55c9b84ec1d0899e250ae85678ceae/videogen-rewardbench.csv",
+  "pair_index": "Zero-based data row in the released CSV, excluding its header.",
+  "decision_rule": "Rank by the sign of score(A) minus score(B). Exact equality yields a tie.",
+  "media_edits": "H.264 playback copies scaled to 480 pixels wide with no audio. Posters are frames at the listed time.",
+  "cases": [
+    {
+      "slug": "kangaroo",
+      "title": "Kangaroo and joey",
+      "pair_id": 7570,
+      "dimension": "Instruction following",
+      "benchmark_axis": "TA",
+      "prompt": "In a wildlife park in Australia, a kangaroo stands on its hind legs with a baby in its pouch. Shot full body.",
+      "human_preference": "B",
+      "poster_time_seconds": 2.14,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Pur",
+          "A": 2.285184144973755,
+          "B": 3.8053369522094727,
+          "winner": -1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Pur",
+          "A": 5.0,
+          "B": 5.0,
+          "winner": 0
+        },
+        "VideoReward": {
+          "head": "TA",
+          "A": 0.31179093188965396,
+          "B": -0.07384260180725298,
+          "winner": 1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "Kling",
+          "dataset_path": "videos/kling/kling_00438.mp4",
+          "source_sha256": "fae645ef9dbb9cf4669e681b1b40ef69b3f55c344f2d348bb37a531d7c69b0e3",
+          "video": "kangaroo-a.mp4",
+          "poster": "kangaroo-a.jpg"
+        },
+        "B": {
+          "generator": "Kling 1.5",
+          "dataset_path": "videos/kling1.5/kling1.5_00438.mp4",
+          "source_sha256": "745f16317bb9fd62c814c4eca26e811247fa17ab2faee0ead9e45ca69d2b51a4",
+          "video": "kangaroo-b.mp4",
+          "poster": "kangaroo-b.jpg"
+        }
+      }
+    },
+    {
+      "slug": "pool",
+      "title": "Pool dive",
+      "pair_id": 14596,
+      "dimension": "Instruction following",
+      "benchmark_axis": "TA",
+      "prompt": "A swimmer dives into a pool, creating ripples.",
+      "human_preference": "B",
+      "poster_time_seconds": 0.67,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Pur",
+          "A": 2.292011260986328,
+          "B": 3.6943199634552,
+          "winner": -1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Pur",
+          "A": 5.0,
+          "B": 5.0,
+          "winner": 0
+        },
+        "VideoReward": {
+          "head": "TA",
+          "A": 0.7471836312248714,
+          "B": 0.380209784642331,
+          "winner": 1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "Luma 1.6",
+          "dataset_path": "videos/luma1.6/luma1.6_00662.mp4",
+          "source_sha256": "3bf61a9c66b61dfac3835842c16fadc90aa60c570867781a4c89759d14f3a2bf",
+          "video": "pool-a.mp4",
+          "poster": "pool-a.jpg"
+        },
+        "B": {
+          "generator": "Vidu",
+          "dataset_path": "videos/vidu/vidu_00662.mp4",
+          "source_sha256": "76a0deeb59f93a99c78b9c88b43c8ea431e76d0ae2b754d5dda668241984eff4",
+          "video": "pool-b.mp4",
+          "poster": "pool-b.jpg"
+        }
+      }
+    },
+    {
+      "slug": "cloak",
+      "title": "Cloak in strong wind",
+      "pair_id": 22592,
+      "dimension": "Motion",
+      "benchmark_axis": "MQ",
+      "prompt": "In a strong wind, a character walks wearing a long cloak that billows dramatically. The camera gradually zooms in from a distance",
+      "human_preference": "B",
+      "poster_time_seconds": 2.13,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Mot",
+          "A": 2.218843698501587,
+          "B": 2.900482416152954,
+          "winner": -1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Mot",
+          "A": 4.0,
+          "B": 4.0,
+          "winner": 0
+        },
+        "VideoReward": {
+          "head": "MQ",
+          "A": -1.168502461805807,
+          "B": 0.7406415176308739,
+          "winner": -1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "Tongyi",
+          "dataset_path": "videos/tongyi/tongyi_00473.mp4",
+          "source_sha256": "65606175147f6d48f71530daeda6df825817a4516a4d3af052ef2c7ba4977506",
+          "video": "cloak-a.mp4",
+          "poster": "cloak-a.jpg"
+        },
+        "B": {
+          "generator": "Gen-3",
+          "dataset_path": "videos/gen3/gen3_00473.mp4",
+          "source_sha256": "77668832d434733fd4b28cfc5b605a552941c8e54bb20de6b8c477d0cf257313",
+          "video": "cloak-b.mp4",
+          "poster": "cloak-b.jpg"
+        }
+      }
+    },
+    {
+      "slug": "glasses",
+      "title": "Picking up glasses",
+      "pair_id": 11704,
+      "dimension": "Motion",
+      "benchmark_axis": "MQ",
+      "prompt": "Static camera, a pair of glasses is on the desk, and an Asian man is in front of the desk to pick the glasses up with his right hand.",
+      "human_preference": "B",
+      "poster_time_seconds": 2.12,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Mot",
+          "A": 2.069658041000366,
+          "B": 2.5021886825561523,
+          "winner": -1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Mot",
+          "A": 4.0,
+          "B": 1.0,
+          "winner": 1
+        },
+        "VideoReward": {
+          "head": "MQ",
+          "A": -0.17574759249873295,
+          "B": 2.0190608934906957,
+          "winner": -1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "Luma",
+          "dataset_path": "videos/luma/luma_00456.mp4",
+          "source_sha256": "cfb1712f396c9480de74f0769ca9b6f3b6bf8927a2ab65707ad92e65324236c5",
+          "video": "glasses-a.mp4",
+          "poster": "glasses-a.jpg"
+        },
+        "B": {
+          "generator": "Kling 1.5",
+          "dataset_path": "videos/kling1.5/kling1.5_00456.mp4",
+          "source_sha256": "5c333e8281e079d11d636ba55c63d3cdb4d02cf273a2f1a4d3a8ae3d7f3851da",
+          "video": "glasses-b.mp4",
+          "poster": "glasses-b.jpg"
+        }
+      }
+    },
+    {
+      "slug": "candle",
+      "title": "Candle and ice",
+      "pair_id": 2012,
+      "dimension": "Visual quality",
+      "benchmark_axis": "VQ",
+      "prompt": "Candle burns and melts as adjacent ice cube melts into water",
+      "human_preference": "B",
+      "poster_time_seconds": 2.37,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Cin",
+          "A": 1.888179898262024,
+          "B": 2.960238218307495,
+          "winner": -1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Cin",
+          "A": 5.0,
+          "B": 4.0,
+          "winner": 1
+        },
+        "VideoReward": {
+          "head": "VQ",
+          "A": 2.5357269976864214,
+          "B": 2.2854600462715786,
+          "winner": 1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "CogVideoX",
+          "dataset_path": "videos/CogVideoX/Cog5B_00660.mp4",
+          "source_sha256": "c597ed56779ce57145a7f1027503adf87861a7aafd04d018f94ecce2142e89fb",
+          "video": "candle-a.mp4",
+          "poster": "candle-a.jpg"
+        },
+        "B": {
+          "generator": "MiniMax",
+          "dataset_path": "videos/minimax/minimax_00660.mp4",
+          "source_sha256": "7c6e2ad5bc2bdaf5a6de2ee36c595351d7b203ac0b53d7971de22205c30f0392",
+          "video": "candle-b.mp4",
+          "poster": "candle-b.jpg"
+        }
+      }
+    },
+    {
+      "slug": "cat-bird",
+      "title": "Cat and bird",
+      "pair_id": 14718,
+      "dimension": "Visual quality",
+      "benchmark_axis": "VQ",
+      "prompt": "Close up shot, a cat and a bird are looking at each other on a bench.",
+      "human_preference": "A",
+      "poster_time_seconds": 2.13,
+      "scores": {
+        "GenVidCritic-4B": {
+          "head": "Cin",
+          "A": 3.036458730697632,
+          "B": 2.462695837020874,
+          "winner": 1
+        },
+        "Qwen3.5-4B (Base)": {
+          "head": "Cin",
+          "A": 4.0,
+          "B": 5.0,
+          "winner": -1
+        },
+        "VideoReward": {
+          "head": "VQ",
+          "A": 2.0908079729489235,
+          "B": 0.8672806549208045,
+          "winner": 1
+        }
+      },
+      "clips": {
+        "A": {
+          "generator": "MiniMax",
+          "dataset_path": "videos/minimax/minimax_00134.mp4",
+          "source_sha256": "cfa4aeb53b8add41d2e192ed380711ddbc311e12325a5fc043637130725ae8dd",
+          "video": "cat-bird-a.mp4",
+          "poster": "cat-bird-a.jpg"
+        },
+        "B": {
+          "generator": "Tongyi",
+          "dataset_path": "videos/tongyi/tongyi_00134.mp4",
+          "source_sha256": "1e5cde69b846effcffa7f1ddd9a2726d09a23b06a9ffeb69638b4152d9501e25",
+          "video": "cat-bird-b.mp4",
+          "poster": "cat-bird-b.jpg"
+        }
+      }
+    }
+  ]
+}

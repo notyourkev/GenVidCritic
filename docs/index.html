@@ -13,6 +13,7 @@
     <div class="shell site-header-inner">
       <a class="wordmark" href="https://github.com/notyourkev/GenVidCritic">GenVidCritic</a>
       <nav aria-label="Project links">
+        <a href="#case-studies">Examples</a>
         <a href="https://github.com/notyourkev/GenVidCritic">GitHub</a>
         <a href="https://huggingface.co/Notyourkev/GenVidCritic-4B">Hugging Face</a>
       </nav>
@@ -65,6 +66,401 @@
       </div>
       <p><strong>—</strong> Unsupported dimension or unavailable classification mapping. MJ-Video Motion Cls. uses a proxy based on physical commonsense or overall-quality labels.</p>
       <p>Inference is mean wall time per video on VideoPhy2 under shared-GPU conditions. Image-based references average scores across frames. Results include local evaluations and published values. VGen-RB is VideoGen-RewardBench. <a href="https://tiger-ai-lab.github.io/VideoScore2/">VideoScore2 reference</a></p>
+    </section>
+
+    <section class="case-studies" id="case-studies" aria-labelledby="case-title">
+      <header class="cases-heading">
+        <h2 id="case-title">Qualitative comparisons</h2>
+        <nav class="case-jump" aria-label="Example types">
+          <a href="#pairwise">Pairwise preference <span>6 pairs</span></a>
+          <a href="#single-video">Single-video scoring <span>4 clips</span></a>
+        </nav>
+      </header>
+
+      <section class="example-group" id="pairwise" aria-labelledby="pair-title">
+        <header class="group-heading">
+          <h3 id="pair-title">Pairwise preference</h3>
+          <p>Each pair shares a prompt. We selected examples where GenVidCritic-4B ranks the human-preferred clip higher. Each model’s A and B scores are compared on its own scale. A tie means the scores are equal.</p>
+        </header>
+        <div class="case-grid pair-grid">
+      <article class="case-card" id="case-kangaroo">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Instruction following <span>(TA)</span></p>
+            <h4>Kangaroo and joey</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>B</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> Kling</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/kangaroo-a.jpg" aria-label="Kangaroo and joey, clip A">
+              <source src="media/cases/kangaroo-a.mp4" type="video/mp4">
+              <a href="media/cases/kangaroo-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> Kling 1.5</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/kangaroo-b.jpg" aria-label="Kangaroo and joey, clip B">
+              <source src="media/cases/kangaroo-b.mp4" type="video/mp4">
+              <a href="media/cases/kangaroo-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Kangaroo and joey</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.285</td><td>3.805</td><td class="agrees">B</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>5.000</td><td>5.000</td><td>Tie</td></tr>
+              <tr><th scope="row">VideoReward</th><td>0.312</td><td>-0.074</td><td>A</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>In a wildlife park in Australia, a kangaroo stands on its hind legs with a baby in its pouch. Shot full body.</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 7570</p>
+      </article>
+      <article class="case-card" id="case-pool">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Instruction following <span>(TA)</span></p>
+            <h4>Pool dive</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>B</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> Luma 1.6</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/pool-a.jpg" aria-label="Pool dive, clip A">
+              <source src="media/cases/pool-a.mp4" type="video/mp4">
+              <a href="media/cases/pool-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> Vidu</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/pool-b.jpg" aria-label="Pool dive, clip B">
+              <source src="media/cases/pool-b.mp4" type="video/mp4">
+              <a href="media/cases/pool-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Pool dive</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.292</td><td>3.694</td><td class="agrees">B</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>5.000</td><td>5.000</td><td>Tie</td></tr>
+              <tr><th scope="row">VideoReward</th><td>0.747</td><td>0.380</td><td>A</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>A swimmer dives into a pool, creating ripples.</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 14596</p>
+      </article>
+      <article class="case-card" id="case-cloak">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Motion <span>(MQ)</span></p>
+            <h4>Cloak in strong wind</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>B</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> Tongyi</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/cloak-a.jpg" aria-label="Cloak in strong wind, clip A">
+              <source src="media/cases/cloak-a.mp4" type="video/mp4">
+              <a href="media/cases/cloak-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> Gen-3</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/cloak-b.jpg" aria-label="Cloak in strong wind, clip B">
+              <source src="media/cases/cloak-b.mp4" type="video/mp4">
+              <a href="media/cases/cloak-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Cloak in strong wind</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.219</td><td>2.900</td><td class="agrees">B</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>4.000</td><td>4.000</td><td>Tie</td></tr>
+              <tr><th scope="row">VideoReward</th><td>-1.169</td><td>0.741</td><td class="agrees">B</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>In a strong wind, a character walks wearing a long cloak that billows dramatically. The camera gradually zooms in from a distance</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 22592</p>
+      </article>
+      <article class="case-card" id="case-glasses">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Motion <span>(MQ)</span></p>
+            <h4>Picking up glasses</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>B</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> Luma</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/glasses-a.jpg" aria-label="Picking up glasses, clip A">
+              <source src="media/cases/glasses-a.mp4" type="video/mp4">
+              <a href="media/cases/glasses-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> Kling 1.5</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/glasses-b.jpg" aria-label="Picking up glasses, clip B">
+              <source src="media/cases/glasses-b.mp4" type="video/mp4">
+              <a href="media/cases/glasses-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Picking up glasses</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.070</td><td>2.502</td><td class="agrees">B</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>4.000</td><td>1.000</td><td>A</td></tr>
+              <tr><th scope="row">VideoReward</th><td>-0.176</td><td>2.019</td><td class="agrees">B</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>Static camera, a pair of glasses is on the desk, and an Asian man is in front of the desk to pick the glasses up with his right hand.</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 11704</p>
+      </article>
+      <article class="case-card" id="case-candle">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Visual quality <span>(VQ)</span></p>
+            <h4>Candle and ice</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>B</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> CogVideoX</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/candle-a.jpg" aria-label="Candle and ice, clip A">
+              <source src="media/cases/candle-a.mp4" type="video/mp4">
+              <a href="media/cases/candle-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> MiniMax</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/candle-b.jpg" aria-label="Candle and ice, clip B">
+              <source src="media/cases/candle-b.mp4" type="video/mp4">
+              <a href="media/cases/candle-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Candle and ice</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>1.888</td><td>2.960</td><td class="agrees">B</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>5.000</td><td>4.000</td><td>A</td></tr>
+              <tr><th scope="row">VideoReward</th><td>2.536</td><td>2.285</td><td>A</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>Candle burns and melts as adjacent ice cube melts into water</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 2012</p>
+      </article>
+      <article class="case-card" id="case-cat-bird">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Visual quality <span>(VQ)</span></p>
+            <h4>Cat and bird</h4>
+          </div>
+          <span class="human-choice">Human preference <strong>A</strong></span>
+        </div>
+        <div class="case-content">
+          <div class="case-videos">
+          <figure class="case-clip">
+            <figcaption><strong>A</strong> MiniMax</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/cat-bird-a.jpg" aria-label="Cat and bird, clip A">
+              <source src="media/cases/cat-bird-a.mp4" type="video/mp4">
+              <a href="media/cases/cat-bird-a.mp4">Open clip A</a>
+            </video>
+          </figure>
+          <figure class="case-clip">
+            <figcaption><strong>B</strong> Tongyi</figcaption>
+            <video controls playsinline preload="none" poster="media/cases/cat-bird-b.jpg" aria-label="Cat and bird, clip B">
+              <source src="media/cases/cat-bird-b.mp4" type="video/mp4">
+              <a href="media/cases/cat-bird-b.mp4">Open clip B</a>
+            </video>
+          </figure>
+          </div>
+          <div class="case-verdicts">
+            <table>
+              <caption class="visually-hidden">Scores for Cat and bird</caption>
+              <thead><tr><th scope="col">Scorer</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Choice</th></tr></thead>
+              <tbody>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>3.036</td><td>2.463</td><td class="agrees">A</td></tr>
+              <tr><th scope="row">Qwen3.5-4B (Base)</th><td>4.000</td><td>5.000</td><td>B</td></tr>
+              <tr><th scope="row">VideoReward</th><td>2.091</td><td>0.867</td><td class="agrees">A</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>Close up shot, a cat and a bird are looking at each other on a bench.</p></details>
+        <p class="case-source">VideoGen-RewardBench pair 14718</p>
+      </article>
+        </div>
+        <p class="case-credit">Visual quality uses the cinematography head for GenVidCritic-4B and its base. <a href="https://huggingface.co/datasets/KlingTeam/VideoGen-RewardBench/tree/89761f427d55c9b84ec1d0899e250ae85678ceae">VideoGen-RewardBench</a> · <a href="media/cases/provenance.json">Exact scores and source rows</a></p>
+      </section>
+
+      <section class="example-group" id="single-video" aria-labelledby="single-title">
+        <header class="group-heading">
+          <h3 id="single-title">Single-video scoring</h3>
+          <p>GenVidCritic-4B assigns four scores to each clip. VideoPhy2 provides human grades from 1 to 5 for instruction following and physics. For these selected clips, each of those two model scores rounds to the human grade. The tables show raw scores from six scorers. A dash marks a missing grade or scoring head.</p>
+          <p class="score-note">Model scores use their original scales. VideoScore-v1.1 is prompted for scores from 1 to 4. The other baselines target 1 to 5. GenVidCritic-4B is trained against a 1–5 rubric.</p>
+        </header>
+        <div class="case-grid single-grid">
+      <article class="case-card single-card" id="case-dominoes">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">VideoCrafter</p>
+            <h4>Domino chain reaction</h4>
+          </div>
+        </div>
+        <figure class="case-clip">
+          <video controls playsinline preload="none" poster="media/cases/dominoes.jpg" aria-label="Domino chain reaction">
+            <source src="media/cases/dominoes.mp4" type="video/mp4">
+            <a href="media/cases/dominoes.mp4">Open video</a>
+          </video>
+        </figure>
+        <div class="case-verdicts">
+          <table>
+            <caption class="visually-hidden">Four dimension scores for Domino chain reaction</caption>
+            <thead><tr><th scope="col">Scorer</th><th scope="col"><abbr title="Cinematography">Cin.</abbr></th><th scope="col"><abbr title="Instruction following">Instr.</abbr></th><th scope="col"><abbr title="Motion">Mot.</abbr></th><th scope="col"><abbr title="Physics">Phy.</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human</th><td><span aria-label="No score">—</span></td><td>2</td><td><span aria-label="No score">—</span></td><td>1</td></tr>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>1.810</td><td>1.909</td><td>1.569</td><td>1.176</td></tr>
+              <tr><th scope="row">Qwen3.5<wbr>-4B (Base)</th><td>4.000</td><td>5.000</td><td>4.000</td><td>3.000</td></tr>
+              <tr><th scope="row">VideoPhy2<wbr>-AutoEval</th><td><span aria-label="No score">—</span></td><td>3.000</td><td><span aria-label="No score">—</span></td><td>3.000</td></tr>
+              <tr><th scope="row">VideoScore2</th><td>3.000</td><td>3.000</td><td><span aria-label="No score">—</span></td><td>3.000</td></tr>
+              <tr><th scope="row">VideoScore-v1.1</th><td>3.000</td><td>3.000</td><td>3.000</td><td>2.000</td></tr>
+              <tr><th scope="row">UnifiedReward 2.0 APS</th><td>3.059</td><td>2.700</td><td><span aria-label="No score">—</span></td><td>2.820</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>A single domino tips over, causing a chain reaction of dominoes falling down a long slanted line.</p></details>
+        <p class="case-source">VideoPhy2 test row 316</p>
+      </article>
+      <article class="case-card single-card" id="case-pole-vault">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Hunyuan</p>
+            <h4>Pole vault</h4>
+          </div>
+        </div>
+        <figure class="case-clip">
+          <video controls playsinline preload="none" poster="media/cases/pole-vault.jpg" aria-label="Pole vault">
+            <source src="media/cases/pole-vault.mp4" type="video/mp4">
+            <a href="media/cases/pole-vault.mp4">Open video</a>
+          </video>
+        </figure>
+        <div class="case-verdicts">
+          <table>
+            <caption class="visually-hidden">Four dimension scores for Pole vault</caption>
+            <thead><tr><th scope="col">Scorer</th><th scope="col"><abbr title="Cinematography">Cin.</abbr></th><th scope="col"><abbr title="Instruction following">Instr.</abbr></th><th scope="col"><abbr title="Motion">Mot.</abbr></th><th scope="col"><abbr title="Physics">Phy.</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human</th><td><span aria-label="No score">—</span></td><td>2</td><td><span aria-label="No score">—</span></td><td>2</td></tr>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>1.819</td><td>2.117</td><td>2.038</td><td>1.573</td></tr>
+              <tr><th scope="row">Qwen3.5<wbr>-4B (Base)</th><td>3.000</td><td>4.000</td><td>3.000</td><td>2.000</td></tr>
+              <tr><th scope="row">VideoPhy2<wbr>-AutoEval</th><td><span aria-label="No score">—</span></td><td>2.000</td><td><span aria-label="No score">—</span></td><td>2.000</td></tr>
+              <tr><th scope="row">VideoScore2</th><td>3.000</td><td>3.000</td><td><span aria-label="No score">—</span></td><td>3.000</td></tr>
+              <tr><th scope="row">VideoScore-v1.1</th><td>2.000</td><td>3.000</td><td>2.000</td><td>2.000</td></tr>
+              <tr><th scope="row">UnifiedReward 2.0 APS</th><td>2.812</td><td>2.602</td><td><span aria-label="No score">—</span></td><td>2.712</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>The pole vaulter&#x27;s pole impacts the box, the pole flexing dramatically as they rotate over the bar.</p></details>
+        <p class="case-source">VideoPhy2 test row 539</p>
+      </article>
+      <article class="case-card single-card" id="case-bulldozer">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Cosmos</p>
+            <h4>Bulldozer pulling a load</h4>
+          </div>
+        </div>
+        <figure class="case-clip">
+          <video controls playsinline preload="none" poster="media/cases/bulldozer.jpg" aria-label="Bulldozer pulling a load">
+            <source src="media/cases/bulldozer.mp4" type="video/mp4">
+            <a href="media/cases/bulldozer.mp4">Open video</a>
+          </video>
+        </figure>
+        <div class="case-verdicts">
+          <table>
+            <caption class="visually-hidden">Four dimension scores for Bulldozer pulling a load</caption>
+            <thead><tr><th scope="col">Scorer</th><th scope="col"><abbr title="Cinematography">Cin.</abbr></th><th scope="col"><abbr title="Instruction following">Instr.</abbr></th><th scope="col"><abbr title="Motion">Mot.</abbr></th><th scope="col"><abbr title="Physics">Phy.</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human</th><td><span aria-label="No score">—</span></td><td>3</td><td><span aria-label="No score">—</span></td><td>2</td></tr>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.337</td><td>2.952</td><td>2.502</td><td>1.948</td></tr>
+              <tr><th scope="row">Qwen3.5<wbr>-4B (Base)</th><td>4.000</td><td>5.000</td><td>4.000</td><td>5.000</td></tr>
+              <tr><th scope="row">VideoPhy2<wbr>-AutoEval</th><td><span aria-label="No score">—</span></td><td>3.000</td><td><span aria-label="No score">—</span></td><td>4.000</td></tr>
+              <tr><th scope="row">VideoScore2</th><td>4.997</td><td>4.165</td><td><span aria-label="No score">—</span></td><td>4.000</td></tr>
+              <tr><th scope="row">VideoScore-v1.1</th><td>4.000</td><td>3.000</td><td>4.000</td><td>4.000</td></tr>
+              <tr><th scope="row">UnifiedReward 2.0 APS</th><td>3.201</td><td>2.802</td><td><span aria-label="No score">—</span></td><td>3.292</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>A bulldozer pulls a heavy load attached with a chain, moving it across the ground.</p></details>
+        <p class="case-source">VideoPhy2 test row 1238</p>
+      </article>
+      <article class="case-card single-card" id="case-grape">
+        <div class="case-top">
+          <div>
+            <p class="case-dimension">Wan</p>
+            <h4>Squeezing a grape</h4>
+          </div>
+        </div>
+        <figure class="case-clip">
+          <video controls playsinline preload="none" poster="media/cases/grape.jpg" aria-label="Squeezing a grape">
+            <source src="media/cases/grape.mp4" type="video/mp4">
+            <a href="media/cases/grape.mp4">Open video</a>
+          </video>
+        </figure>
+        <div class="case-verdicts">
+          <table>
+            <caption class="visually-hidden">Four dimension scores for Squeezing a grape</caption>
+            <thead><tr><th scope="col">Scorer</th><th scope="col"><abbr title="Cinematography">Cin.</abbr></th><th scope="col"><abbr title="Instruction following">Instr.</abbr></th><th scope="col"><abbr title="Motion">Mot.</abbr></th><th scope="col"><abbr title="Physics">Phy.</abbr></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human</th><td><span aria-label="No score">—</span></td><td>4</td><td><span aria-label="No score">—</span></td><td>2</td></tr>
+              <tr class="ours"><th scope="row">GenVidCritic-4B</th><td>2.868</td><td>3.732</td><td>2.733</td><td>2.207</td></tr>
+              <tr><th scope="row">Qwen3.5<wbr>-4B (Base)</th><td>4.000</td><td>5.000</td><td>4.000</td><td>4.000</td></tr>
+              <tr><th scope="row">VideoPhy2<wbr>-AutoEval</th><td><span aria-label="No score">—</span></td><td>4.000</td><td><span aria-label="No score">—</span></td><td>4.000</td></tr>
+              <tr><th scope="row">VideoScore2</th><td>4.000</td><td>3.000</td><td><span aria-label="No score">—</span></td><td>4.000</td></tr>
+              <tr><th scope="row">VideoScore-v1.1</th><td>3.000</td><td>3.000</td><td>3.000</td><td>2.000</td></tr>
+              <tr><th scope="row">UnifiedReward 2.0 APS</th><td>2.561</td><td>2.822</td><td><span aria-label="No score">—</span></td><td>3.100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="case-prompt"><summary>Generation prompt</summary><p>A person squeezes a grape, juice seeping out and staining their fingers.</p></details>
+        <p class="case-source">VideoPhy2 test row 3334</p>
+      </article>
+        </div>
+        <p class="case-credit"><a href="https://huggingface.co/datasets/videophysics/videophy2_test/tree/90b81ffa54f565d9e40e83b7a2c247ba1dccfa2b">VideoPhy2 human grades</a> · <a href="media/cases/absolute-provenance.json">Exact scores and source rows</a> · <a href="media/cases/ATTRIBUTION.md">Media credits</a></p>
+      </section>
     </section>
   </main>
 </body>

@@ -3,11 +3,11 @@
 <p align="center"><strong>Rubric-conditioned reward models for generated video</strong></p>
 
 <p align="center">
-  <a href="https://huggingface.co/Notyourkev/GenVidCritic-4B">Hugging Face</a> ·
-  <a href="https://github.com/notyourkev/GenVidCritic/releases/tag/v0.1.0">GitHub Release</a> ·
-  <a href="https://notyourkev.github.io/GenVidCritic/">Leaderboard</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="docs/training.md">Training</a>
+  <a href="https://huggingface.co/Notyourkev/GenVidCritic-4B"><img src="docs/media/nav-hugging-face.png" alt="Hugging Face" width="130" height="34"></a>
+  <a href="https://github.com/notyourkev/GenVidCritic/releases/tag/v0.1.0"><img src="docs/media/nav-release.png" alt="GitHub Release" width="138" height="34"></a>
+  <a href="https://notyourkev.github.io/GenVidCritic/"><img src="docs/media/nav-leaderboard.png" alt="Leaderboard" width="122" height="34"></a>
+  <a href="#quick-start"><img src="docs/media/nav-quick-start.png" alt="Quick start" width="112" height="34"></a>
+  <a href="docs/training.md"><img src="docs/media/nav-training.png" alt="Training" width="96" height="34"></a>
 </p>
 
 ![GenVidCritic training architecture, scalar scores and same-prompt preferences](assets/architecture.png)
@@ -29,7 +29,25 @@ A shared four-output head reads the final hidden state of Qwen3.5. We train the 
 
 The leaderboard compares 14 models across eight benchmarks for cinematography, instruction following, motion, and physics. On the 611-video VGIF validation split, GenVidCritic-4B improves over zero-shot Qwen3.5-4B in all four dimensions. Instruction following shows the largest gain in Spearman rank correlation, from 0.288 to 0.573.
 
-**[Open the interactive leaderboard](https://notyourkev.github.io/GenVidCritic/)** · [Full CSV](docs/leaderboard.csv)
+[![VGIF validation preview with four quality scores per model. Open the full leaderboard.](docs/media/leaderboard-preview.png)](https://notyourkev.github.io/GenVidCritic/)
+
+[Open leaderboard](https://notyourkev.github.io/GenVidCritic/) · [Full CSV](docs/leaderboard.csv)
+
+## Qualitative comparisons
+
+### Pairwise preference
+
+Six same-prompt pairs where GenVidCritic-4B agrees with the human preference. The preview shows VideoReward and the base Qwen3.5-4B alongside it. [Play the paired clips and inspect their scores](https://notyourkev.github.io/GenVidCritic/#pairwise).
+
+[![Six A/B pairs showing human, GenVidCritic-4B, Qwen3.5-4B, and VideoReward preferences.](docs/media/case-preview.png)](https://notyourkev.github.io/GenVidCritic/#pairwise)
+
+### Single-video scoring
+
+Four clips with absolute scores for cinematography, instruction following, motion, and physics. Alongside GenVidCritic-4B and its Qwen base, the preview shows VideoPhy2-AutoEval, VideoScore2, VideoScore-v1.1, and UnifiedReward 2.0 APS on their native scales. The examples were selected so that GenVidCritic-4B’s scores round to the human grade on both dimensions annotated by VideoPhy2. [Play the clips and compare their scores](https://notyourkev.github.io/GenVidCritic/#single-video).
+
+[![Four clips with absolute scores from six models and human grades for instruction following and physics.](docs/media/single-video-preview.png)](https://notyourkev.github.io/GenVidCritic/#single-video)
+
+[VideoGen-RewardBench](https://huggingface.co/datasets/KlingTeam/VideoGen-RewardBench/tree/89761f427d55c9b84ec1d0899e250ae85678ceae) · [VideoPhy2](https://huggingface.co/datasets/videophysics/videophy2_test/tree/90b81ffa54f565d9e40e83b7a2c247ba1dccfa2b) · [Media credits](https://notyourkev.github.io/GenVidCritic/media/cases/ATTRIBUTION.md)
 
 ## Model family
 
