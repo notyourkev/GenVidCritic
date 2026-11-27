@@ -1,0 +1,60 @@
+{
+  "seed": 20261103,
+  "epochs": 3,
+  "dimensions": [
+    "Cin",
+    "Pur",
+    "Mot",
+    "Phy"
+  ],
+  "initial_score_means": [
+    2.016976556184317,
+    2.875909458367017,
+    2.0808407437348424,
+    1.6228779304769605
+  ],
+  "target_suffixes": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "in_proj_qkv",
+    "in_proj_z",
+    "in_proj_b",
+    "in_proj_a",
+    "out_proj"
+  ],
+  "learning_rate_lora": 0.0001,
+  "learning_rate_head": 0.0003,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "warmup_fraction": 0.1,
+  "loss": {
+    "pointwise": "Huber delta1 mean over video and four dimensions",
+    "pairwise": "Bradley-Terry with ties as in VideoAlign, k5, all same-prompt pairs and all four dimensions",
+    "btt_k": 5.0,
+    "rank_weight": 0.2,
+    "total": "Huber+0.2*BTT",
+    "source": "https://github.com/KlingAIResearch/VideoAlign/blob/main/trainer.py",
+    "ties": "derived same scalar grade, not independently annotated equality",
+    "gradient_monitoring": "record score-gradient norm of Huber and weighted BTT plus alignment; coefficient0.2 is not fixed contribution ratio"
+  },
+  "short_edge": 336,
+  "long_edge": 576,
+  "max_tokens": 8192,
+  "video_microbatch_size": 2,
+  "sampling_fps": 2.0,
+  "maximum_sampled_frames": 14,
+  "checkpoint_every_updates": 50,
+  "gpu_allocator_limit_gib": 64,
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "batch_selection": {
+    "candidates": [
+      2,
+      4,
+      8,
+      14
+    ]
+  }
+}

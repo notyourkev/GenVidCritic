@@ -1,0 +1,27 @@
+dimension,benchmark,metric,qwen3.5-4b_zero_shot,genvidcritic_4b
+Cinematography,VGIF,SRCC,0.506,0.62
+Cinematography,VS-Bench-v2,SRCC,0.415,0.427
+Cinematography,VS-Bench-v2,PLCC (%),43.18,46.86
+Cinematography,MJ-Video,Pref. (%),38.16,61.84
+Cinematography,MJ-Video,Cls. (%),24.48,77.04
+Cinematography,AesVideo,Pref. (%),25.51,63.55
+Cinematography,VideoGen-RewardBench,Pref. (%),18.33,53.72
+Instruction Following,VGIF,SRCC,0.288,0.573
+Instruction Following,VS-Bench-v2,SRCC,0.458,0.611
+Instruction Following,VS-Bench-v2,PLCC (%),47.32,63.26
+Instruction Following,VideoPhy2,SRCC,0.217,0.51
+Instruction Following,VideoPhy2,PLCC (%),21.58,51.15
+Instruction Following,MJ-Video,Pref. (%),36.59,67.68
+Instruction Following,MJ-Video,Cls. (%),12.26,62.19
+Instruction Following,VideoGen-RewardBench,Pref. (%),12.35,67.18
+Motion,VGIF,SRCC,0.306,0.463
+Motion,MJ-Video,Pref. (%),33.56,67.12
+Motion,MJ-Video,Cls. (%),19.64,87.64
+Motion,VideoGen-RewardBench,Pref. (%),24.75,56.59
+Physics,VGIF,SRCC,0.316,0.489
+Physics,VS-Bench-v2,SRCC,0.415,0.454
+Physics,VS-Bench-v2,PLCC (%),37.02,46.46
+Physics,VideoPhy2,SRCC,0.216,0.299
+Physics,VideoPhy2,PLCC (%),17.04,30.02
+Physics,PhyGround,SRCC,0.178,0.295
+Physics,Rapidata,Pref. (%),19.99,58.14

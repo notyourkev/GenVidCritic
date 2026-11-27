@@ -1,0 +1,58 @@
+[
+  {
+    "dimension": "Cin",
+    "name": "cinematography",
+    "original_sample_rubric": {
+      "criteria": "Judge composition, lighting, color harmony, camera framing and intentional camera movement in the requested scene.",
+      "anchors": {
+        "1": "Severe composition or lighting problems; incoherent framing.",
+        "2": "Frequent problems, weak visual presentation.",
+        "3": "Adequate composition and presentation with visible flaws.",
+        "4": "Coherent and attractive composition, lighting and camera work with minor flaws.",
+        "5": "Consistently deliberate and compelling cinematography appropriate to the requested scene."
+      }
+    }
+  },
+  {
+    "dimension": "Pur",
+    "name": "purity",
+    "original_sample_rubric": {
+      "criteria": "Compare visible scene elements with the requested scene. Penalize salient unrequested objects, people, text or distracting additions. Allow necessary contextual background. This is prompt element purity, not sharpness or general image quality.",
+      "anchors": {
+        "1": "Dominated by unrelated or contradictory elements.",
+        "2": "Several salient unrequested or inconsistent elements.",
+        "3": "Some distracting additions or mismatches.",
+        "4": "Requested elements dominate with minor additions.",
+        "5": "No salient unrequested or contradictory elements; necessary context is appropriate."
+      }
+    }
+  },
+  {
+    "dimension": "Mot",
+    "name": "motion_smoothness",
+    "original_sample_rubric": {
+      "criteria": "Judge continuity, fluidity and stability of subject and camera motion throughout the visible video. Penalize jitter, stutter, abrupt discontinuities, flickering, warping and identity drift. Do not reward motion amplitude alone.",
+      "anchors": {
+        "1": "Severe discontinuity, jitter or unstable motion.",
+        "2": "Frequent noticeable motion defects.",
+        "3": "Generally continuous motion with visible defects.",
+        "4": "Smooth and stable motion with minor defects.",
+        "5": "Consistently fluid and temporally coherent motion."
+      }
+    }
+  },
+  {
+    "dimension": "Phy",
+    "name": "physics_adherence",
+    "original_sample_rubric": {
+      "criteria": "Judge physical plausibility appropriate to the requested scene: gravity, contact, collisions, object permanence, material behavior, anatomy, trajectory and causal continuity. Score visible physical evidence; do not infer from human annotations or hidden events.",
+      "anchors": {
+        "1": "Severe, pervasive violations of physical plausibility.",
+        "2": "Clear and frequent physical violations.",
+        "3": "Mixed plausibility with noticeable violations.",
+        "4": "Mostly plausible with minor violations.",
+        "5": "Consistently plausible physical behavior and causal continuity."
+      }
+    }
+  }
+]
