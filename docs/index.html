@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare 14 generated-video evaluators on cinematography, instruction following, motion, and physics.">
+  <title>GenVidCritic · Evaluation Leaderboard</title>
+  <link rel="stylesheet" href="leaderboard.css">
+  <script defer src="leaderboard.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell site-header-inner">
+      <a class="wordmark" href="https://github.com/notyourkev/GenVidCritic">GenVidCritic</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/notyourkev/GenVidCritic">GitHub</a>
+        <a href="https://huggingface.co/Notyourkev/GenVidCritic-4B">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <h1>Evaluation leaderboard</h1>
+        <p>Compare scoring models across four dimensions of generated-video quality.</p>
+      </div>
+      <a class="download" href="leaderboard.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section class="results" aria-label="Evaluation results">
+      <div class="controls" id="controls" hidden>
+        <div class="dimensions" id="dimensions" role="group" aria-label="Quality dimension"></div>
+        <div class="benchmark">
+          <label class="visually-hidden" for="benchmark">Benchmark</label>
+          <select id="benchmark"></select>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" hidden></p>
+      <noscript><p class="status">Enable JavaScript to sort and filter, or download the CSV above.</p></noscript>
+      <div class="table-frame" id="table-frame" tabindex="0" role="region" aria-label="Scores, horizontally scrollable" hidden>
+        <table id="leaderboard">
+          <caption class="visually-hidden">Generated-video quality metrics and inference time for each model</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="table-footer" hidden>
+        <p id="coverage" aria-live="polite"></p>
+        <div class="legend" aria-label="Ranking and navigation legend">
+          <span><strong>Best</strong></span>
+          <span><ins>Second best</ins></span>
+          <span id="table-hint">Select a metric to sort</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Reading the results</h2>
+      <div class="metric-definitions">
+        <p><strong>SRCC</strong> Spearman rank correlation</p>
+        <p><strong>PLCC</strong> Pearson correlation × 100</p>
+        <p><strong>Pref.</strong> Accuracy on strict preference pairs (%)</p>
+        <p><strong>Cls.</strong> Benchmark-specific classification accuracy (%)</p>
+      </div>
+      <p><strong>—</strong> Unsupported dimension or unavailable classification mapping. MJ-Video Motion Cls. uses a proxy based on physical commonsense or overall-quality labels.</p>
+      <p>Inference is mean wall time per video on VideoPhy2 under shared-GPU conditions. Image-based references average scores across frames. Results include local evaluations and published values. VGen-RB is VideoGen-RewardBench. <a href="https://tiger-ai-lab.github.io/VideoScore2/">VideoScore2 reference</a></p>
+    </section>
+  </main>
+</body>
+</html>
